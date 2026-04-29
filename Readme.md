@@ -87,6 +87,7 @@ riadgenius_pms/
 ├── scripts/
 │   └── seed.py               # Populate initial data
 ├── docker-compose.yml
+├── Dockerfile
 ├── requirements.txt
 ├── .env.example
 └── README.md
@@ -94,57 +95,80 @@ riadgenius_pms/
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Docker — recommended)
 
 ### Prerequisites
-- Python 3.11+
-- Docker & Docker Compose
-- (Optional) PostgreSQL 15 if not using Docker
+- [Docker](https://docs.docker.com/get-docker/) & Docker Compose
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-org/riadgenius-pms.git
-cd riadgenius_pms
+git clone https://github.com/winx-T/PMS---RiadGenius.git
+cd PMS---RiadGenius
 ```
 
-### 2. Configure environment
+### 2. Start everything with one command
 ```bash
-cp .env.example .env
-# Edit .env if your DB credentials differ (defaults work out of the box)
+docker-compose up -d
 ```
 
-### 3. Install dependencies
+The first time you run this, it will:
+- Build the FastAPI application container
+- Start PostgreSQL 15 + Adminer
+- Automatically run database migrations (`alembic upgrade head`)
+- Automatically seed the database (8 rooms, 12 tables, 3 services, 4 staff members)
+- Start the PMS server on port 8000
+
+### 3. Open the dashboard
+| Service | URL |
+|---------|-----|
+| **Staff Dashboard** | [http://localhost:8000/staff](http://localhost:8000/staff) |
+| **API Documentation** | [http://localhost:8000/docs](http://localhost:8000/docs) |
+| **Database Browser (Adminer)** | [http://localhost:8080](http://localhost:8080) |
+
+> 💡 **Adminer login:** System: `PostgreSQL`, Server: `db`, Username: `postgres`, Password: `postgres`, Database: `riadgenius_pms`
+
+### 4. Stop the project
+```bash
+docker-compose down
+```
+
+### 🧪 Updating after pulling new changes
+```bash
+git pull
+docker-compose up -d --build
+```
+
+---
+
+## 💻 Local Development (without Docker)
+
+### Prerequisites
+- Python 3.11+
+- PostgreSQL 15 (or use the Docker DB only: `docker-compose up -d db`)
+
+### 1. Install dependencies
 ```bash
 python -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Start the database
+### 2. Configure environment
 ```bash
-docker-compose up -d
+cp .env.example .env
+# Edit .env if your DB credentials differ (defaults work if using Docker DB)
 ```
-This launches PostgreSQL (port 5432) and Adminer (port 8080).
 
-### 5. Create database tables
+### 3. Run migrations & seed
 ```bash
 alembic upgrade head
-```
-
-### 6. Seed initial data
-```bash
 python scripts/seed.py
 ```
-This creates 8 rooms, 12 restaurant tables, 3 services, and 4 staff members.
 
-### 7. Launch the application
+### 4. Launch
 ```bash
 uvicorn app.main:app --reload
 ```
-Then open:
-- **Staff Dashboard**: [http://localhost:8000/staff](http://localhost:8000/staff)
-- **API Documentation**: [http://localhost:8000/docs](http://localhost:8000/docs)
-- **Database Browser**: [http://localhost:8080](http://localhost:8080) (Adminer)
 
 ---
 
@@ -193,6 +217,8 @@ All settings are in `.env` (copy `.env.example`). Key variables:
 | `API_KEY` | `""` | Optional API key for external endpoints. Empty = no authentication. |
 | `DEBUG` | `false` | Enable debug logs and auto‑table creation (dev only). |
 
+> 💡 When using Docker, the `DATABASE_URL` is set automatically in `docker-compose.yml` — no `.env` file needed.
+
 ---
 
 ## 📱 Mobile App Client (Future)
@@ -235,5 +261,3 @@ Please open an issue or PR – we especially appreciate designs that maintain th
 
 MIT License – free for personal and commercial use.  
 Built with ❤️ in Marrakech.
-
----
