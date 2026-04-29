@@ -260,4 +260,3 @@ Please open an issue or PR – we especially appreciate designs that maintain th
 ## 📄 License
 
 MIT License – free for personal and commercial use.  
-Built with ❤️ in Marrakech.
