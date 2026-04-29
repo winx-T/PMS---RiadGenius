@@ -1,0 +1,104 @@
+<!-- app/templates/index.html -->
+{% extends "base.html" %}
+{% block breadcrumb %}Today's Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-title-wrap">
+        <h2>Today's Dashboard</h2>
+        <div class="page-subtitle">Live overview of arrivals, departures &amp; housekeeping</div>
+    </div>
+</div>
+
+<!-- Stats strip -->
+<div class="stats-row">
+    <div class="stat-card">
+        <span class="stat-icon">🛬</span>
+        <div class="stat-num">{{ arrivals|length }}</div>
+        <div class="stat-label">Arrivals</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">🛫</span>
+        <div class="stat-num">{{ departures|length }}</div>
+        <div class="stat-label">Departures</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">🧹</span>
+        <div class="stat-num">{{ tasks|length }}</div>
+        <div class="stat-label">HK Tasks</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">✅</span>
+        <div class="stat-num">{{ tasks|selectattr('completed')|list|length }}</div>
+        <div class="stat-label">Completed</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <!-- Arrivals -->
+    <div class="card">
+        <h3>Arrivals <span class="count">{{ arrivals|length }}</span></h3>
+        {% if arrivals %}
+        <ul>
+            {% for b in arrivals %}
+            <li>
+                <a href="/staff/reservations/{{ b.booking_ref }}" class="booking-ref">{{ b.booking_ref }}</a>
+                <span style="color:var(--text-mid);">Room {{ b.room_id }} — {{ b.guest.full_name if b.guest else '—' }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-state-icon">🌙</span>
+            <span class="empty-state-text">No arrivals today.</span>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Departures -->
+    <div class="card">
+        <h3>Departures <span class="count">{{ departures|length }}</span></h3>
+        {% if departures %}
+        <ul>
+            {% for b in departures %}
+            <li>
+                <a href="/staff/reservations/{{ b.booking_ref }}" class="booking-ref">{{ b.booking_ref }}</a>
+                <span style="color:var(--text-mid);">Room {{ b.room_id }} — {{ b.guest.full_name if b.guest else '—' }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-state-icon">✨</span>
+            <span class="empty-state-text">No departures today.</span>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Housekeeping -->
+<div class="card">
+    <h3>Housekeeping Tasks <span class="count">{{ tasks|length }}</span></h3>
+    {% if tasks %}
+    <ul>
+        {% for t in tasks %}
+        <li>
+            <strong style="color:var(--navy); font-size:0.85rem;">{{ t.task_type }}</strong>
+            <span style="color:var(--text-light);">—</span>
+            <span style="color:var(--text-mid);">Room {{ t.booking.room_id if t.booking else 'N/A' }}</span>
+            {% if not t.completed %}
+            <span class="status pending" style="margin-left:auto;">Pending</span>
+            {% else %}
+            <span class="status done" style="margin-left:auto;">Done</span>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty-state">
+        <span class="empty-state-icon">🎉</span>
+        <span class="empty-state-text">All tasks completed. Great work!</span>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

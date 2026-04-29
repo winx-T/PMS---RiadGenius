@@ -1,0 +1,95 @@
+<!-- app/templates/create_reservation.html -->
+{% extends "base.html" %}
+{% block breadcrumb %}New Reservation{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-title-wrap">
+        <h2>New Reservation</h2>
+        <div class="page-subtitle">Create a new guest booking</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Guest Information</h3>
+    <form method="POST" action="/staff/create-reservation">
+        <div class="grid-2" style="margin-bottom:1.25rem;">
+            <div class="form-group">
+                <label>Guest Full Name *</label>
+                <input type="text" name="full_name" placeholder="e.g. Ahmed Benali" required>
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="phone" placeholder="+212 6xx xxx xxx">
+            </div>
+            <div class="form-group">
+                <label>Nationality</label>
+                <input type="text" name="nationality" placeholder="e.g. Moroccan">
+            </div>
+            <div class="form-group">
+                <label>Booking Source</label>
+                <select name="source">
+                    <option value="direct">Direct</option>
+                    <option value="booking.com">Booking.com</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="walk-in">Walk-in</option>
+                    <option value="repeat">Repeat Guest</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="ornament">Stay Details</div>
+
+        <div class="grid-2" style="margin-bottom:1.25rem;">
+            <div class="form-group">
+                <label>Room Type *</label>
+                <select name="room_type" required>
+                    <option value="">— Select Room Type —</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Deluxe">Deluxe</option>
+                    <option value="Suite">Suite</option>
+                    <option value="Single">Single</option>
+                </select>
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+                <label>Extra Bed</label>
+                <label class="checkbox-row">
+                    <input type="checkbox" name="extra_bed" value="true" id="extra_bed">
+                    <span class="label-inline">Add extra bed</span>
+                    <span class="label-sub" style="margin-left:auto;">+200 MAD/night</span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label>Check-in Date *</label>
+                <input type="date" name="check_in" required>
+            </div>
+            <div class="form-group">
+                <label>Check-out Date *</label>
+                <input type="date" name="check_out" required>
+            </div>
+            <div class="form-group">
+                <label>Adults *</label>
+                <input type="number" name="adults" min="1" value="2" required>
+            </div>
+            <div class="form-group">
+                <label>Children</label>
+                <input type="number" name="children" min="0" value="0">
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:1.5rem;">
+            <label>Notes</label>
+            <textarea name="notes" rows="3" placeholder="Special requests, allergies, arrival time…"></textarea>
+        </div>
+
+        <button type="submit">Create Reservation →</button>
+    </form>
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+{% if success %}
+<div class="alert alert-success">Reservation created — Reference: <strong>{{ success }}</strong></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+<!-- app/templates/reservations.html -->
+{% extends "base.html" %}
+{% block breadcrumb %}Reservations{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-title-wrap">
+        <h2>All Reservations</h2>
+        <div class="page-subtitle">Manage and view all guest bookings</div>
+    </div>
+    <a href="/staff/create-reservation" class="btn btn-primary" style="align-self:flex-start;">
+        + New Reservation
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Room</th>
+                    <th>Guest</th>
+                    <th>Check‑in</th>
+                    <th>Check‑out</th>
+                    <th>Status</th>
+                    <th>Source</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in reservations %}
+                <tr>
+                    <td><span class="booking-ref">{{ res.booking_ref }}</span></td>
+                    <td style="font-weight:600; color:var(--navy);">{{ res.room_number }}</td>
+                    <td>{{ res.guest_name }}</td>
+                    <td style="font-family:'DM Mono',monospace; font-size:0.82rem; color:var(--text-mid);">{{ res.check_in }}</td>
+                    <td style="font-family:'DM Mono',monospace; font-size:0.82rem; color:var(--text-mid);">{{ res.check_out }}</td>
+                    <td><span class="status {{ res.status }}">{{ res.status }}</span></td>
+                    <td style="font-size:0.8rem; color:var(--text-light); text-transform:capitalize;">{{ res.source }}</td>
+                    <td><a href="/staff/reservations/{{ res.booking_ref }}">View →</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if not reservations %}
+    <div class="empty-state" style="padding:3rem 1.5rem;">
+        <span class="empty-state-icon">📭</span>
+        <span class="empty-state-text">No reservations found.</span>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

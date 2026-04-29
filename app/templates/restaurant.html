@@ -1,0 +1,93 @@
+<!-- app/templates/restaurant.html -->
+{% extends "base.html" %}
+{% block breadcrumb %}Restaurant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-title-wrap">
+        <h2>Restaurant</h2>
+        <div class="page-subtitle">Dinner service overview for <strong>{{ date }}</strong></div>
+    </div>
+    <a href="/staff/restaurant/book" class="btn btn-primary" style="align-self:flex-start;">+ Book Table</a>
+</div>
+
+<!-- Date picker -->
+<div class="card" style="padding:1.25rem 2rem;">
+    <form method="GET" class="filter-form">
+        <div class="form-group">
+            <label>Select Date</label>
+            <input type="date" name="date_str" value="{{ date }}" required>
+        </div>
+        <button type="submit">View →</button>
+    </form>
+</div>
+
+{% if status %}
+<!-- Stats row -->
+<div class="stats-row">
+    <div class="stat-card">
+        <span class="stat-icon">👥</span>
+        <div class="stat-num">{{ status.total_guests }}</div>
+        <div class="stat-label">Total Guests</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">🪑</span>
+        <div class="stat-num">{{ status.total_tables_reserved }}</div>
+        <div class="stat-label">Tables Reserved</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">🍽️</span>
+        <div class="stat-num">{{ status.tables_total }}</div>
+        <div class="stat-label">Total Tables</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">💺</span>
+        <div class="stat-num">{{ status.remaining_capacity }}</div>
+        <div class="stat-label">Seats Remaining</div>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">📊</span>
+        <div class="stat-num">{{ status.max_capacity }}</div>
+        <div class="stat-label">Max Capacity</div>
+    </div>
+</div>
+
+<!-- Bookings table -->
+<div class="card">
+    <h3>Dinner Bookings <span class="count">{{ bookings|length if bookings else 0 }}</span></h3>
+    {% if bookings %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Guest</th>
+                    <th>Guests</th>
+                    <th>Time</th>
+                    <th>Tables</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td><span class="booking-ref">{{ b.booking_ref }}</span></td>
+                    <td style="font-weight:500;">{{ b.guest.full_name if b.guest else '—' }}</td>
+                    <td>{{ b.guests }}</td>
+                    <td style="font-family:'DM Mono',monospace; font-size:0.82rem; color:var(--teal);">{{ b.time if b.time else '—' }}</td>
+                    <td style="font-size:0.82rem; color:var(--text-mid);">{{ b.table_ids }}</td>
+                    <td style="font-size:0.82rem; color:var(--text-light); font-style:italic;">{{ b.notes or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <span class="empty-state-icon">🌙</span>
+        <span class="empty-state-text">No dinner bookings for this date.</span>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

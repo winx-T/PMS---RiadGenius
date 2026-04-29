@@ -1,0 +1,85 @@
+<!-- app/templates/reservation_detail.html -->
+{% extends "base.html" %}
+{% block breadcrumb %}Reservation {{ res.booking_ref }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-title-wrap">
+        <h2>Reservation <span class="ref-tag">{{ res.booking_ref }}</span></h2>
+        <div class="page-subtitle">Guest details and booking management</div>
+    </div>
+    <div style="align-self:flex-start;">
+        <span class="status {{ res.status }}" style="font-size:0.8rem; padding:0.4rem 1rem;">{{ res.status }}</span>
+    </div>
+</div>
+
+<!-- Detail grid -->
+<div class="card">
+    <h3>Guest &amp; Stay Details</h3>
+    <div class="detail-grid">
+        <div class="detail-item">
+            <strong>Room</strong>
+            <span>{{ res.room_number }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Guest Name</strong>
+            <span>{{ res.guest_name }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Phone</strong>
+            <span>{{ res.phone or '—' }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Check‑in</strong>
+            <span style="font-family:'DM Mono',monospace; font-size:0.9rem;">{{ res.check_in }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Check‑out</strong>
+            <span style="font-family:'DM Mono',monospace; font-size:0.9rem;">{{ res.check_out }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Adults</strong>
+            <span>{{ res.adults }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Children</strong>
+            <span>{{ res.children }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Extra Bed</strong>
+            <span {% if res.extra_bed %}style="color:var(--terracotta); font-weight:600;"{% endif %}>
+                {{ 'Yes (+200 MAD)' if res.extra_bed else 'No' }}
+            </span>
+        </div>
+        <div class="detail-item">
+            <strong>Source</strong>
+            <span style="text-transform:capitalize;">{{ res.source }}</span>
+        </div>
+        {% if res.notes %}
+        <div class="detail-item" style="grid-column: 1 / -1; border-left-color:var(--teal);">
+            <strong>Notes</strong>
+            <span style="color:var(--text-mid); font-size:0.92rem; line-height:1.55;">{{ res.notes }}</span>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Actions -->
+<div class="card">
+    <h3>Actions</h3>
+    <div class="actions">
+        <form action="/staff/reservations/{{ res.booking_ref }}/checkin" method="POST">
+            <button type="submit" class="btn-checkin">✓ Check‑in</button>
+        </form>
+        <form action="/staff/reservations/{{ res.booking_ref }}/checkout" method="POST">
+            <button type="submit" class="btn-checkout">↗ Check‑out</button>
+        </form>
+        <a href="/staff/reservations/{{ res.booking_ref }}/edit">
+            <button type="button" class="btn-edit">✎ Edit</button>
+        </a>
+        <form action="/staff/reservations/{{ res.booking_ref }}/cancel" method="POST">
+            <button type="submit" class="btn-cancel">✕ Cancel</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

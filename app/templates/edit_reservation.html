@@ -1,0 +1,70 @@
+<!-- app/templates/edit_reservation.html -->
+{% extends "base.html" %}
+{% block breadcrumb %}Edit Reservation{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-title-wrap">
+        <h2>Edit Reservation <span class="ref-tag">{{ ref }}</span></h2>
+        <div class="page-subtitle">Update stay details for this booking</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Stay Details</h3>
+    <form method="POST">
+        <div class="grid-2" style="margin-bottom:1.25rem;">
+            <div class="form-group">
+                <label>Room Type</label>
+                <select name="new_room_type" required>
+                    <option value="Standard" {% if res.room_number and 'Standard' in res.room_number %}selected{% endif %}>Standard</option>
+                    <option value="Deluxe"   {% if res.room_number and 'Deluxe'   in res.room_number %}selected{% endif %}>Deluxe</option>
+                    <option value="Suite"    {% if res.room_number and 'Suite'    in res.room_number %}selected{% endif %}>Suite</option>
+                    <option value="Single"   {% if res.room_number and 'Single'   in res.room_number %}selected{% endif %}>Single</option>
+                </select>
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+                <label>Extra Bed</label>
+                <label class="checkbox-row">
+                    <input type="checkbox" name="extra_bed" value="true" id="extra_bed"
+                        {% if res.extra_bed %}checked{% endif %}>
+                    <span class="label-inline">Add extra bed</span>
+                    <span class="label-sub" style="margin-left:auto;">+200 MAD/night</span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label>Check-in Date</label>
+                <input type="date" name="new_check_in" value="{{ res.check_in }}" required>
+            </div>
+            <div class="form-group">
+                <label>Check-out Date</label>
+                <input type="date" name="new_check_out" value="{{ res.check_out }}" required>
+            </div>
+            <div class="form-group">
+                <label>Adults</label>
+                <input type="number" name="adults" value="{{ res.adults }}" min="1" required>
+            </div>
+            <div class="form-group">
+                <label>Children</label>
+                <input type="number" name="children" value="{{ res.children }}" min="0">
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:1.5rem;">
+            <label>Notes</label>
+            <textarea name="notes" rows="3">{{ res.notes or '' }}</textarea>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Save Changes →</button>
+            <a href="/staff/reservations/{{ ref }}" style="color:var(--text-light); font-size:0.85rem; padding:0.75rem 1rem; text-decoration:none;">
+                ← Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+{% endblock %}

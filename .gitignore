@@ -1,0 +1,47 @@
+# ── Python bytecode ──
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+
+# ── Virtual environment ──
+venv/
+.venv/
+env/
+
+# ── Environment variables ──
+.env
+
+# ── IDE & editors ──
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+
+# ── Operating system ──
+.DS_Store
+Thumbs.db
+
+# ── Docker volumes (optional) ──
+pgdata/
+
+# ── Logs ──
+*.log
+
+# ── Temporary / one‑off files ──
+*.sql        # unless you keep a docs/ folder for schema reference – then use !docs/*.sql
+*.tmp
+*.bak
+
+# ── Alembic (keep versions, ignore environment‑only files) ──
+# alembic/versions/*.py should be tracked (migrations are code)
+# alembic/README and script.py.mako are boilerplate that can be kept or removed;
+# they are harmless, but you may optionally ignore them:
+# alembic/README
+# alembic/script.py.mako
+
+# ── Python packaging ──
+*.egg-info/
+dist/
+build/
